@@ -8,6 +8,7 @@ use App\Http\Controllers\StudentAttendanceController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TeacherController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PasswordChangeController;
 
 Route::inertia('/', 'welcome')->name('home');
 
@@ -46,6 +47,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // ── A student's own record (student only) ───────────────────────────────
     Route::middleware('role:student')->group(function () {
         Route::get('my-attendance', [StudentAttendanceController::class, 'index'])->name('attendance.my');
+    });
+    
+    Route::middleware('auth')->group(function () {
+        Route::get('change-password', [PasswordChangeController::class, 'edit'])
+            ->name('password.change');
+        Route::post('change-password', [PasswordChangeController::class, 'update'])
+            ->name('password.change.update');
     });
 });
 
