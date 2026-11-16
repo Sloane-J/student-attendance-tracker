@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Inertia\Inertia;
 use Inertia\Response;
+use Illuminate\Validation\Rule;
 
 class AttendanceController extends Controller
 {
@@ -78,10 +79,12 @@ class AttendanceController extends Controller
     {
         $teacher = $this->authorizeClass($request, $class);
 
+        $classStudentIds = $class->students()->pluck('id')->all();
+
         $data = $request->validate([
             'date' => ['required', 'date'],
             'records' => ['required', 'array', 'min:1'],
-            'records.*.student_id' => ['required', 'exists:students,id'],
+            'records.*.student_id' => ['required', Rule::in($classStudentIds)],
             'records.*.status' => ['required', 'in:present,absent,late,excused'],
             'records.*.remarks' => ['nullable', 'string', 'max:255'],
         ]);
