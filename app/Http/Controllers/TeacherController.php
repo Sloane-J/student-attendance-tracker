@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
+use App\Rules\GhanaPhone;
 
 class TeacherController extends Controller
 {
@@ -29,7 +30,7 @@ class TeacherController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'unique:users,email'],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => ['nullable', 'string', 'max:30', new GhanaPhone],
             'subject_specialty' => ['nullable', 'string', 'max:100'],
         ]);
 
@@ -52,7 +53,7 @@ class TeacherController extends Controller
             Teacher::create([
                 'user_id' => $user->id,
                 'staff_no' => $staffNo,
-                'phone' => $data['phone'] ?? null,
+                'phone' => GhanaPhone::normalize($data['phone'] ?? null),
                 'subject_specialty' => $data['subject_specialty'] ?? null,
             ]);
         });
@@ -65,24 +66,17 @@ class TeacherController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'staff_no' => ['required', 'string', 'max:50', Rule::unique('teachers', 'staff_no')->ignore($teacher->id)],
-            'phone' => ['nullable', 'string', 'max:30'],
+            'phone' => ['nullable', 'string', 'max:30', new GhanaPhone],
             'subject_specialty' => ['nullable', 'string', 'max:100'],
         ]);
 
         $teacher->update([
             'staff_no' => $data['staff_no'],
-            'phone' => $data['phone'] ?? null,
+            'phone' => GhanaPhone::normalize($data['phone'] ?? null),
             'subject_specialty' => $data['subject_specialty'] ?? null,
         ]);
 
         $teacher->user?->update(['name' => $data['name']]);
-
-        return back();
-    }
-
-    public function destroy(Teacher $teacher): RedirectResponse
-    {
-        $teacher->delete();
 
         return back();
     }
