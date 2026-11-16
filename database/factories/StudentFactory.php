@@ -18,7 +18,7 @@ class StudentFactory extends Factory
             'admission_no' => 'ADM-'.fake()->unique()->numerify('#####'),
             'name' => fake()->name(),
             'guardian_name' => fake()->name(),
-            'guardian_phone' => fake()->phoneNumber(),
+            'guardian_phone' => fake()->numerify('+23324#######'),
             'date_of_birth' => fake()->dateTimeBetween('-13 years', '-6 years')->format('Y-m-d'),
             'gender' => fake()->randomElement(['male', 'female']),
         ];

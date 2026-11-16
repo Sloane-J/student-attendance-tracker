@@ -15,7 +15,7 @@ class TeacherFactory extends Factory
         return [
             'user_id' => null,
             'staff_no' => 'STF-'.fake()->unique()->numerify('####'),
-            'phone' => fake()->phoneNumber(),
+            'phone' => fake()->numerify('+23324#######'),
             'subject_specialty' => fake()->randomElement([
                 'Mathematics', 'English', 'Science', 'Social Studies', 'Art', 'Physical Education',
             ]),
