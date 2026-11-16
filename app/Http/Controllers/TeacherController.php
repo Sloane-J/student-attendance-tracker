@@ -29,23 +29,29 @@ class TeacherController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'unique:users,email'],
-            'staff_no' => ['required', 'string', 'max:50', 'unique:teachers,staff_no'],
             'phone' => ['nullable', 'string', 'max:30'],
             'subject_specialty' => ['nullable', 'string', 'max:100'],
         ]);
 
         DB::transaction(function () use ($data) {
+            $highest = Teacher::pluck('staff_no')
+                ->map(fn (string $no) => (int) str_replace('STF-', '', $no))
+                ->max() ?? 0;
+
+            $staffNo = 'STF-'.str_pad((string) ($highest + 1), 4, '0', STR_PAD_LEFT);
+
             $user = User::create([
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => Hash::make('password'),
                 'role' => 'teacher',
+                'must_change_password' => true,
                 'email_verified_at' => now(),
             ]);
 
             Teacher::create([
                 'user_id' => $user->id,
-                'staff_no' => $data['staff_no'],
+                'staff_no' => $staffNo,
                 'phone' => $data['phone'] ?? null,
                 'subject_specialty' => $data['subject_specialty'] ?? null,
             ]);

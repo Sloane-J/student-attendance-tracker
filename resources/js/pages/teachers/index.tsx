@@ -15,7 +15,7 @@ interface Props {
     teachers: Teacher[];
 }
 
-const emptyCreate = { name: '', email: '', staff_no: '', phone: '', subject_specialty: '' };
+const emptyCreate = { name: '', email: '', phone: '', subject_specialty: '' };
 const emptyEdit = { name: '', staff_no: '', phone: '', subject_specialty: '' };
 
 export default function TeachersIndex({ teachers }: Props) {
@@ -140,11 +140,6 @@ export default function TeachersIndex({ teachers }: Props) {
                             <Label htmlFor="t-email">Login email</Label>
                             <Input id="t-email" type="email" value={createForm.data.email} onChange={(e) => createForm.setData('email', e.target.value)} placeholder="teacher@school.test" />
                             <InputError message={createForm.errors.email} />
-                        </div>
-                        <div>
-                            <Label htmlFor="t-staff-no">Staff number</Label>
-                            <Input id="t-staff-no" value={createForm.data.staff_no} onChange={(e) => createForm.setData('staff_no', e.target.value)} placeholder="STF-0007" />
-                            <InputError message={createForm.errors.staff_no} />
                         </div>
                         <div>
                             <Label htmlFor="t-subject">Subject specialty</Label>

@@ -48,6 +48,7 @@ class StudentController extends Controller
                     'email' => $data['email'],
                     'password' => Hash::make('password'),
                     'role' => 'student',
+                    'must_change_password' => true,
                     'email_verified_at' => now(),
                 ])->id;
             }
